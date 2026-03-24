@@ -25,7 +25,18 @@ ITERATION=0
 while true; do
     ITERATION=$((ITERATION + 1))
     echo ""
-    echo "=== Ralph iteration $ITERATION ($(date '+%Y-%m-%d %H:%M:%S')) ==="
+
+    # Extract the spec title (first H1 heading) for display
+    SPEC_TITLE=""
+    if [ -f "$RALPH_DIR/spec.md" ]; then
+        SPEC_TITLE=$(grep -m1 '^# ' "$RALPH_DIR/spec.md" | sed 's/^# //')
+    fi
+
+    if [ -n "$SPEC_TITLE" ]; then
+        echo "=== Ralph iteration $ITERATION ($(date '+%Y-%m-%d %H:%M:%S')) — $SPEC_TITLE ==="
+    else
+        echo "=== Ralph iteration $ITERATION ($(date '+%Y-%m-%d %H:%M:%S')) ==="
+    fi
 
     PROMPT=$(cat "$RALPH_DIR/prompt.md")
 
