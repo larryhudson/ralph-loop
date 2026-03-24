@@ -21,7 +21,12 @@ fi
 
 echo "Starting Ralph loop..."
 
+ITERATION=0
 while true; do
+    ITERATION=$((ITERATION + 1))
+    echo ""
+    echo "=== Ralph iteration $ITERATION ($(date '+%Y-%m-%d %H:%M:%S')) ==="
+
     PROMPT=$(cat "$RALPH_DIR/prompt.md")
 
     # Run Claude while writing the process id into the pid file, so that it can be 'killed' when it's done
@@ -30,6 +35,8 @@ while true; do
     wait $!
     rm -f "$PID_FILE"
 
-    # Sleep for a second to allow the user to exit by mashing Control+C
-    sleep 1
+    # Sleep to allow the user to exit by pressing Ctrl+C
+    echo ""
+    echo "Iteration $ITERATION complete. Press Ctrl+C to stop, or wait 3 seconds to continue..."
+    sleep 3
 done
